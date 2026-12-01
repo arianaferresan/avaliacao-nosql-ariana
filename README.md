@@ -1,28 +1,31 @@
-# Avaliação Prática — Banco de Dados Não Relacional (MongoDB)
+# Template reduzido — Avaliação prática MongoDB DSM
 
-Repositório destinado aos estudantes do 3º semestre de Desenvolvimento de Software Multiplataforma.
+API de catálogo desenvolvida em Node.js, TypeScript, Express, Mongoose e MongoDB, organizada em MVC.
 
-## Template do projeto
-O projeto-base da avaliação está organizado em Node.js, TypeScript, Express, Mongoose e MongoDB, com arquitetura MVC e seis pontos de implementação identificados por `TODO`.
+## Executar localmente
+Requer Node.js 20+ e MongoDB local ou MongoDB Atlas. Na raiz do projeto:
 
-## Preparação
-1. Instale Node.js 20 ou superior e MongoDB local ou Atlas.
-2. Clone este repositório.
-3. Entre na pasta do projeto e copie `.env.example` para `.env`.
-4. Configure `MONGODB_URI` com a conexão de um banco de testes.
-5. Execute `npm install`, depois `npm run seed` e `npm run dev`.
-6. Consulte `docs/ENDPOINTS-E-TESTES.md` e `docs/ROTEIRO-ADMINISTRACAO.md`.
+```powershell
+npm install
+npm run seed
+npm run dev
+```
 
-**Atenção:** `npm run seed` apaga as coleções `products` e `categories` do banco configurado. Use somente banco de teste. Nunca versione `.env`, credenciais ou dados reais.
-
-## Conteúdos avaliados
-Modelagem documental; embedding e referencing; CRUD; filtros e operadores MongoDB; `$set` e `$inc`; paginação; Aggregation Framework; segurança; `explain("executionStats")`; backup e restauração.
+Antes de executar, copie `.env.example` para `.env` e configure `MONGODB_URI`. Teste `GET http://localhost:3100/api/health`. A porta 3100 foi escolhida porque a 3000 já estava em uso nesta máquina. O seed apaga somente as coleções do banco configurado, portanto deve ser usado exclusivamente em banco de teste. Não versione credenciais.
 
 ## Entrega
-Faça commits frequentes e envie o link do repositório conforme as orientações do docente. Não publique gabaritos ou materiais reservados ao professor.
+- Coleção Postman: `postman/Avaliacao-MongoDB.postman_collection.json`.
+- Evidências reproduzíveis: `docs/EVIDENCIAS.md`.
+- Evidências visuais: `docs/evidencias/`.
+- Resultados completos dos testes: `docs/resultados-testes.json`.
+- Código em TypeScript organizado em models, services, controllers e routes.
 
-## Projeto-base dos estudantes
+## Requisitos implementados
+1. Modelo Product com validações, normalização e índice composto.
+2. Criação e consulta por ID com validação de categoria.
+3. Filtros permitidos: igualdade, comparação, intervalo, regex escapada, operadores lógicos e `$exists`.
+4. Atualização com `$set`/`$inc` e desativação lógica.
+5. Paginação com `page`/`limit` máximo 50 e ordenação estável.
+6. Aggregation de estoque e valor por categoria.
 
-Acesse a pasta [`template/`](./template/) para obter o projeto Node.js + TypeScript + Express + Mongoose, documentação, seed e arquivos com os TODOs da avaliação.
-
-Instruções de execução: [`template/README.md`](./template/README.md).
+Consulte `docs/` para modelagem, endpoints, evidências e roteiro de segurança/backup. Nunca versione o arquivo .env nem use o seed em banco com dados reais.

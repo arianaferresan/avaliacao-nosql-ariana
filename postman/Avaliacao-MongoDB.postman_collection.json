@@ -1,0 +1,29 @@
+{
+  "info": { "name": "Avaliação MongoDB DSM", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3100" },
+    { "key": "productId", "value": "SUBSTITUA_PELO_ID" },
+    { "key": "categoryId", "value": "SUBSTITUA_PELO_ID" }
+  ],
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/api/health" } },
+    { "name": "Listar e filtrar", "request": { "method": "GET", "url": "{{baseUrl}}/api/products?ativo=true&precoMin=50&precoMax=1000&estoqueMax=20&termo=SSD&page=1&limit=10" } },
+    { "name": "Filtro OR", "request": { "method": "GET", "url": "{{baseUrl}}/api/products?ativo=false&termo=Notebook&modo=ou" } },
+    { "name": "Buscar por ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/products/{{productId}}" } },
+    { "name": "Criar produto", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nome\": \"Produto de prova\",\n  \"descricao\": \"Criado pela coleção Postman\",\n  \"preco\": 99.90,\n  \"estoque\": 5,\n  \"categoriaId\": \"{{categoryId}}\",\n  \"tags\": [\"teste\"]\n}" }, "url": "{{baseUrl}}/api/products" } },
+    { "name": "Atualizar e incrementar estoque", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"preco\": 109.90,\n  \"estoqueDelta\": 3\n}" }, "url": "{{baseUrl}}/api/products/{{productId}}" } },
+    { "name": "Desativar produto", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/products/{{productId}}" } },
+    { "name": "Relatório por categoria", "request": { "method": "GET", "url": "{{baseUrl}}/api/reports/stock-by-category" } },
+    { "name": "Filtro - ativo", "request": { "method": "GET", "url": "{{baseUrl}}/api/products?ativo=true" } },
+    { "name": "Filtro - estoque máximo", "request": { "method": "GET", "url": "{{baseUrl}}/api/products?estoqueMax=10" } },
+    { "name": "Filtro - intervalo de preço", "request": { "method": "GET", "url": "{{baseUrl}}/api/products?precoMin=100&precoMax=500" } },
+    { "name": "Filtro - regex", "request": { "method": "GET", "url": "{{baseUrl}}/api/products?termo=usb" } },
+    { "name": "Filtro - AND", "request": { "method": "GET", "url": "{{baseUrl}}/api/products?ativo=true&precoMin=100" } },
+    { "name": "Filtro - OR", "request": { "method": "GET", "url": "{{baseUrl}}/api/products?ativo=true&precoMin=100&modo=ou" } },
+    { "name": "Filtro - existe descrição", "request": { "method": "GET", "url": "{{baseUrl}}/api/products?somenteComDescricao=true" } },
+    { "name": "Paginação", "request": { "method": "GET", "url": "{{baseUrl}}/api/products?page=1&limit=5" } },
+    { "name": "Validação do limite máximo", "request": { "method": "GET", "url": "{{baseUrl}}/api/products?page=1&limit=100" } },
+    { "name": "Teste negativo - preço", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nome\": \"Preço inválido\",\n  \"preco\": -1,\n  \"estoque\": 1,\n  \"categoriaId\": \"{{categoryId}}\"\n}" }, "url": "{{baseUrl}}/api/products" } },
+    { "name": "Teste negativo - estoque insuficiente", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"estoqueDelta\": -999\n}" }, "url": "{{baseUrl}}/api/products/{{productId}}" } }
+  ]
+}
